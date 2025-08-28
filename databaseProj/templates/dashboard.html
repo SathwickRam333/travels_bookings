@@ -1,0 +1,63 @@
+{% extends 'base.html' %}
+{% block title %}Dashboard · TravelLite{% endblock %}
+{% block content %}
+<div class="row dashboard-header">
+  <div class="col s12">
+    <h4 class="page-title">Dashboard</h4>
+    <p class="grey-text">Quick overview of your trips, bookings, and account.</p>
+  </div>
+</div>
+<div class="row">
+  <div class="col s12 m4">
+    <div class="card stat-card">
+      <div class="card-content center">
+        <i class="material-icons large">flight_takeoff</i>
+        <h5 class="stat-value">{{ total_trips|default:0 }}</h5>
+        <p class="grey-text">Total Trips</p>
+      </div>
+    </div>
+  </div>
+  <div class="col s12 m4">
+    <div class="card stat-card">
+      <div class="card-content center">
+        <i class="material-icons large">event_available</i>
+        <h5 class="stat-value">{{ upcoming_bookings|default:0 }}</h5>
+        <p class="grey-text">Upcoming Bookings</p>
+      </div>
+    </div>
+  </div>
+  <div class="col s12 m4">
+    <div class="card stat-card">
+      <div class="card-content center">
+        <i class="material-icons large">star</i>
+        <h5 class="stat-value">{{ favorites|default:0 }}</h5>
+        <p class="grey-text">Favorites</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="row">
+  <div class="col s12">
+    <ul class="collapsible z-depth-0">
+      <li class="active">
+        <div class="collapsible-header"><i class="material-icons">schedule</i>Recent Activity</div>
+        <div class="collapsible-body">
+          {% if activities %}
+            <ul class="collection">
+              {% for a in activities %}
+              <li class="collection-item">
+                <span class="title">{{ a.title }}</span>
+                <p class="grey-text">{{ a.when }}</p>
+              </li>
+              {% endfor %}
+            </ul>
+          {% else %}
+            <p class="grey-text">No recent activity.</p>
+          {% endif %}
+        </div>
+      </li>
+    </ul>
+  </div>
+</div>
+{% endblock %}

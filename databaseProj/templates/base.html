@@ -1,0 +1,55 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{% block title %}TravelLite{% endblock %}</title>
+  <!-- Materialize CSS (already used tech) -->
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/materialize/1.0.0/css/materialize.min.css" rel="stylesheet">
+  <link href="{% static 'css/style.css' %}" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+  {% block extra_head %}{% endblock %}
+</head>
+<body class="grey lighten-4">
+  <!-- Navbar -->
+  <nav class="z-depth-0 nav-gradient">
+    <div class="nav-wrapper container">
+      <a href="/" class="brand-logo">TravelLite</a>
+      <a href="#" data-target="mobile-nav" class="sidenav-trigger"><i class="material-icons">menu</i></a>
+      <ul class="right hide-on-med-and-down">
+        <li><a href="/trips" class="waves-effect waves-light btn-flat white-text">Trips</a></li>
+        <li><a href="/bookings" class="waves-effect waves-light btn-flat white-text">Bookings</a></li>
+        <li><a href="/dashboard" class="waves-effect waves-light btn-flat white-text">Dashboard</a></li>
+        <li><a href="/logout" class="btn btn-small white black-text">Logout</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <ul class="sidenav" id="mobile-nav">
+    <li><a href="/trips">Trips</a></li>
+    <li><a href="/bookings">Bookings</a></li>
+    <li><a href="/dashboard">Dashboard</a></li>
+    <li><a href="/logout">Logout</a></li>
+  </ul>
+
+  <!-- Content -->
+  <main>
+    <div class="container section">
+      {% block content %}{% endblock %}
+    </div>
+  </main>
+
+  <!-- Footer -->
+  <footer class="page-footer transparent center-align" style="padding-top: 0;">
+    <div class="container grey-text text-darken-1" style="padding: 24px 0;">
+      <span>&copy; {{ now|date:"Y" }} TravelLite · Built on Django & Materialize</span>
+    </div>
+  </footer>
+
+  <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/materialize/1.0.0/js/materialize.min.js"></script>
+  <script src="{% static 'js/init.js' %}"></script>
+  {% block extra_js %}{% endblock %}
+</body>
+</html>

@@ -1,0 +1,19 @@
+{% extends 'base.html' %}
+{% block title %}Bookings · TravelLite{% endblock %}
+{% block content %}
+<h4 class="page-title">Your Bookings</h4>
+<ul class="collection z-depth-1">
+  {% if bookings %}
+    {% for b in bookings %}
+    <li class="collection-item avatar">
+      <i class="material-icons circle">event</i>
+      <span class="title">{{ b.trip.title }}</span>
+      <p class="grey-text">Date: {{ b.date }}<br>Guests: {{ b.guests }}</p>
+      <a href="/bookings/{{ b.id }}" class="secondary-content btn-flat">Details</a>
+    </li>
+    {% endfor %}
+  {% else %}
+    <li class="collection-item"><span class="grey-text">You have no bookings yet.</span></li>
+  {% endif %}
+</ul>
+{% endblock %}

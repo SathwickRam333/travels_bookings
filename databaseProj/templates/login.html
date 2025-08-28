@@ -1,0 +1,34 @@
+{% extends 'base.html' %}
+{% block title %}Login · TravelLite{% endblock %}
+{% block content %}
+<div class="row">
+  <div class="col s12 m8 l6 offset-m2 offset-l3">
+    <div class="card hoverable auth-card">
+      <div class="card-content">
+        <span class="card-title center">Welcome back</span>
+        <p class="center grey-text">Sign in to manage your trips & bookings</p>
+        <form method="post" class="section">{% csrf_token %}
+          <div class="input-field">
+            <i class="material-icons prefix">email</i>
+            <input id="id_username" name="username" type="text" required>
+            <label for="id_username">Email or Username</label>
+          </div>
+          <div class="input-field">
+            <i class="material-icons prefix">lock</i>
+            <input id="id_password" name="password" type="password" required>
+            <label for="id_password">Password</label>
+          </div>
+          <div class="center">
+            <button type="submit" class="btn-large waves-effect waves-light primary-grad">Login</button>
+          </div>
+        </form>
+      </div>
+      <div class="card-action center">
+        <a href="/register">Create an account</a>
+        <span class="grey-text">·</span>
+        <a href="/password-reset">Forgot password?</a>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}
